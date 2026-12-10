@@ -1,166 +1,208 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
 import { Link } from 'react-scroll'
 import { links } from '../assets/links'
 
 const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [isScrolled, setIsScrolled] = useState(false)
+    const navRef = useRef(null)
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen)
-  }
+    const navItems = [
+        { label: 'Skills', to: 'skills', icon: 'fa-solid fa-code' },
+        { label: 'Work', to: 'projects', icon: 'fa-solid fa-terminal' },
+        { label: 'About', to: 'about', icon: 'fa-regular fa-user' },
+    ]
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false)
-  }
+    // Subtle GSAP entrance on mount
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from(navRef.current, {
+                y: -20,
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+            })
+        }, navRef)
 
-  return (
-    <>
-      {/* Desktop Navbar */}
-      <div className='hidden lg:flex w-full max-w-[1180px] py-4 px-6 sticky top-4 backdrop-blur-lg m-auto border-2 border-emerald-500/30 bg-gray-900/80 items-center justify-center gap-12 rounded-full z-50 shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/20 transition-all duration-300'>
-        
-        <Link 
-          to='skills' 
-          smooth={true} 
-          duration={500} 
-          className='group text-gray-300 text-base font-semibold cursor-pointer hover:text-emerald-400 transition-all duration-300 ease-in-out relative px-3 py-2 rounded-lg hover:bg-emerald-500/10'
-        >
-          Skills
-          <span className='absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300'></span>
-        </Link>
-        
-        <Link 
-          to='projects' 
-          smooth={true} 
-          duration={500} 
-          className='group text-gray-300 text-base font-semibold cursor-pointer hover:text-emerald-400 transition-all duration-300 ease-in-out relative px-3 py-2 rounded-lg hover:bg-emerald-500/10'
-        >
-          My Work
-          <span className='absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300'></span>
-        </Link>
-        
-        <Link 
-          to='about' 
-          smooth={true} 
-          duration={500} 
-          className='group text-gray-300 text-base font-semibold cursor-pointer hover:text-emerald-400 transition-all duration-300 ease-in-out relative px-3 py-2 rounded-lg hover:bg-emerald-500/10'
-        >
-          About
-          <span className='absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300'></span>
-        </Link>
-        
-        <a 
-          href={links.resume} 
-          target='_blank' 
-          rel='noopener noreferrer'
-          className='group text-gray-300 text-base font-semibold cursor-pointer hover:text-emerald-400 transition-all duration-300 ease-in-out relative px-3 py-2 rounded-lg hover:bg-emerald-500/10 flex items-center gap-2'
-        >
-          <i className="fa-regular fa-file text-sm group-hover:scale-110 transition-transform duration-300"></i>
-          Resume
-          <span className='absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300'></span>
-        </a>
-        
-        <Link 
-          to='getintouch' 
-          smooth={true} 
-          duration={500} 
-          className='group bg-emerald-600 text-white text-base font-semibold cursor-pointer hover:bg-emerald-700 transition-all duration-300 ease-in-out px-4 py-2 rounded-full hover:shadow-lg hover:shadow-emerald-600/25 transform hover:scale-105 flex items-center gap-2'
-        >
-          <i className="fa-regular fa-envelope text-sm group-hover:rotate-12 transition-transform duration-300"></i>
-          Contact
-        </Link>
-      </div>
+        return () => ctx.revert()
+    }, [])
 
-      {/* Mobile Navbar */}
-      <div className='lg:hidden w-full max-w-[1180px] mx-auto px-4 sm:px-6 sticky top-2 z-50'>
-        {/* Mobile Header */}
-        <div className='flex items-center justify-between py-3 px-4 sm:px-6 backdrop-blur-lg bg-gray-900/80 border-2 border-emerald-500/30 rounded-full shadow-lg shadow-emerald-500/10'>
-          {/* Logo/Brand */}
-          <div className='text-emerald-400 font-bold text-lg sm:text-xl'>
-            YY
-          </div>
-          
-          {/* Hamburger Menu Button */}
-          <button 
-            onClick={toggleMobileMenu}
-            className='p-2 text-gray-300 hover:text-emerald-400 transition-colors duration-300'
-            aria-label="Toggle menu"
-          >
-            <div className={`w-6 h-0.5 bg-current transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
-            <div className={`w-6 h-0.5 bg-current mt-1 transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></div>
-            <div className={`w-6 h-0.5 bg-current mt-1 transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
-          </button>
-        </div>
+    // Tighten border & elevation on scroll
+    useEffect(() => {
+        const onScroll = () => setIsScrolled(window.scrollY > 24)
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
 
-        {/* Mobile Menu Dropdown */}
-        <div className={`mt-2 backdrop-blur-lg bg-gray-900/90 border-2 border-emerald-500/30 rounded-2xl shadow-lg shadow-emerald-500/10 transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-          <div className='p-4 space-y-2'>
-            <Link 
-              to='skills' 
-              smooth={true} 
-              duration={500}
-              onClick={closeMobileMenu}
-              className='block w-full text-left px-4 py-3 text-gray-300 font-semibold hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all duration-300'
+    const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev)
+    const closeMobileMenu = () => setIsMobileMenuOpen(false)
+
+    return (
+        <>
+            <header
+                ref={navRef}
+                className='sticky top-3 z-50 w-full px-4 sm:px-6 lg:px-8 pointer-events-none'
             >
-              <i className="fa-solid fa-code mr-3 text-emerald-400"></i>
-              Skills
-            </Link>
-            
-            <Link 
-              to='projects' 
-              smooth={true} 
-              duration={500}
-              onClick={closeMobileMenu}
-              className='block w-full text-left px-4 py-3 text-gray-300 font-semibold hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all duration-300'
-            >
-              <i className="fa-solid fa-briefcase mr-3 text-emerald-400"></i>
-              My Work
-            </Link>
-            
-            <Link 
-              to='about' 
-              smooth={true} 
-              duration={500}
-              onClick={closeMobileMenu}
-              className='block w-full text-left px-4 py-3 text-gray-300 font-semibold hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all duration-300'
-            >
-              <i className="fa-solid fa-user mr-3 text-emerald-400"></i>
-              About
-            </Link>
-            
-            <a 
-              href={links.resume} 
-              target='_blank' 
-              rel='noopener noreferrer'
-              onClick={closeMobileMenu}
-              className='block w-full text-left px-4 py-3 text-gray-300 font-semibold hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all duration-300'
-            >
-              <i className="fa-regular fa-file mr-3 text-emerald-400"></i>
-              Resume
-            </a>
-            
-            <Link 
-              to='getintouch' 
-              smooth={true} 
-              duration={500}
-              onClick={closeMobileMenu}
-              className='block w-full text-center px-4 py-3 mt-4 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-all duration-300'
-            >
-              <i className="fa-regular fa-envelope mr-2"></i>
-              Contact Me
-            </Link>
-          </div>
-        </div>
-      </div>
+                <nav
+                    className={`pointer-events-auto w-full max-w-[1180px] mx-auto px-4 sm:px-6 py-3 rounded-xl border backdrop-blur-md transition-all duration-300 flex items-center justify-between ${
+                        isScrolled
+                            ? 'bg-[#0a0a0a]/90 border-zinc-800 shadow-[0_8px_30px_rgba(0,0,0,0.6)]'
+                            : 'bg-[#0a0a0a]/70 border-zinc-800/70'
+                    }`}
+                >
+                    {/* Brand / Home Link */}
+                    <Link
+                        to='hero'
+                        smooth={true}
+                        duration={500}
+                        onClick={closeMobileMenu}
+                        className='group flex items-center gap-2 font-mono text-sm sm:text-base font-medium text-zinc-100 cursor-pointer select-none'
+                    >
+                        <span className='h-2 w-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform duration-200'></span>
+                        <span>yash</span>
+                        <span className='text-zinc-500'>.dev</span>
+                    </Link>
 
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          className='lg:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-40'
-          onClick={closeMobileMenu}
-        ></div>
-      )}
-    </>
-  )
+                    {/* Desktop Navigation Links */}
+                    <div className='hidden lg:flex items-center gap-1'>
+                        {navItems.map((item, idx) => (
+                            <Link
+                                key={item.to}
+                                to={item.to}
+                                spy={true}
+                                smooth={true}
+                                offset={-80}
+                                duration={500}
+                                activeClass='!text-zinc-50 bg-zinc-800/70'
+                                className='px-3.5 py-1.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors duration-200 cursor-pointer flex items-center gap-1.5'
+                            >
+                                <span className='text-[11px] font-mono text-zinc-600'>
+                                    0{idx + 1}.
+                                </span>
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+
+                    {/* Desktop Right Actions */}
+                    <div className='hidden lg:flex items-center gap-3'>
+                        <a
+                            href={links.resume}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='px-3.5 py-2 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-300 font-mono text-xs hover:text-zinc-100 hover:border-zinc-600 transition-colors duration-200 flex items-center gap-2'
+                        >
+                            <i className='fa-regular fa-file-lines text-amber-500'></i>
+                            resume.pdf
+                        </a>
+
+                        <Link
+                            to='getintouch'
+                            smooth={true}
+                            offset={-60}
+                            duration={500}
+                            className='px-4 py-2 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-xs sm:text-sm hover:bg-amber-400 transition-colors duration-200 cursor-pointer flex items-center gap-2'
+                        >
+                            Contact
+                            <i className='fa-solid fa-arrow-up-right-from-square text-[10px]'></i>
+                        </Link>
+                    </div>
+
+                    {/* Mobile Hamburger Button */}
+                    <button
+                        onClick={toggleMobileMenu}
+                        className='lg:hidden p-2 rounded-lg text-zinc-300 hover:text-zinc-100 hover:bg-zinc-900 border border-transparent hover:border-zinc-800 transition-colors'
+                        aria-label='Toggle navigation menu'
+                    >
+                        <div className='w-5 flex flex-col gap-1.5'>
+                            <span
+                                className={`block h-0.5 w-full bg-current transition-transform duration-300 ${
+                                    isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
+                                }`}
+                            />
+                            <span
+                                className={`block h-0.5 w-full bg-current transition-opacity duration-200 ${
+                                    isMobileMenuOpen ? 'opacity-0' : ''
+                                }`}
+                            />
+                            <span
+                                className={`block h-0.5 w-full bg-current transition-transform duration-300 ${
+                                    isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
+                                }`}
+                            />
+                        </div>
+                    </button>
+                </nav>
+
+                {/* Mobile Dropdown Panel */}
+                <div
+                    className={`lg:hidden pointer-events-auto w-full max-w-[1180px] mx-auto mt-2 rounded-xl bg-[#0e0e10]/95 border border-zinc-800 backdrop-blur-xl shadow-2xl overflow-hidden transition-all duration-300 ${
+                        isMobileMenuOpen
+                            ? 'max-h-[420px] opacity-100 translate-y-0'
+                            : 'max-h-0 opacity-0 -translate-y-2 pointer-events-none border-transparent'
+                    }`}
+                >
+                    <div className='p-3 space-y-1'>
+                        {navItems.map((item, idx) => (
+                            <Link
+                                key={item.to}
+                                to={item.to}
+                                spy={true}
+                                smooth={true}
+                                offset={-70}
+                                duration={500}
+                                onClick={closeMobileMenu}
+                                activeClass='!text-zinc-100 bg-zinc-800/80'
+                                className='flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors cursor-pointer'
+                            >
+                                <span className='flex items-center gap-3'>
+                                    <i className={`${item.icon} text-xs text-amber-500 w-4`}></i>
+                                    {item.label}
+                                </span>
+                                <span className='text-[11px] font-mono text-zinc-600'>
+                                    0{idx + 1}
+                                </span>
+                            </Link>
+                        ))}
+
+                        <div className='pt-2 mt-2 border-t border-zinc-800/80 grid grid-cols-2 gap-2'>
+                            <a
+                                href={links.resume}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                onClick={closeMobileMenu}
+                                className='px-3 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs flex items-center justify-center gap-2 hover:border-zinc-600 transition-colors'
+                            >
+                                <i className='fa-regular fa-file-lines text-amber-500'></i>
+                                resume.pdf
+                            </a>
+
+                            <Link
+                                to='getintouch'
+                                smooth={true}
+                                offset={-60}
+                                duration={500}
+                                onClick={closeMobileMenu}
+                                className='px-3 py-2.5 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-xs flex items-center justify-center gap-2 hover:bg-amber-400 transition-colors cursor-pointer'
+                            >
+                                Contact
+                                <i className='fa-regular fa-envelope text-[11px]'></i>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            {/* Mobile Backdrop Overlay */}
+            {isMobileMenuOpen && (
+                <div
+                    className='lg:hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40'
+                    onClick={closeMobileMenu}
+                />
+            )}
+        </>
+    )
 }
 
 export default Navbar

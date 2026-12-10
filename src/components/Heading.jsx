@@ -1,20 +1,31 @@
 import React from 'react'
 
-const Heading = ({ title }) => {
+const Heading = ({ title, index, subtitle }) => {
     return (
-        <div className='w-full flex gap-4 sm:gap-6 items-center justify-center mb-6 sm:mb-8 lg:mb-10'>
-            {/* Left line with gradient */}
-            <div className='flex-1 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-emerald-500/60'></div>
-            
-            {/* Heading */}
-            <div className='bg-emerald-600 px-4 sm:px-6 py-2 sm:py-3 rounded-full border-2 border-emerald-500/40 shadow-md hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300'>
-                <h1 className='text-white text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-nowrap'>
-                    {title}
-                </h1>
+        <div className='w-full mb-10 sm:mb-14 space-y-3'>
+            {/* Top label row with subtle horizontal rule */}
+            <div className='flex items-center gap-3'>
+                {index && (
+                    <span className='text-xs font-mono text-amber-500 uppercase tracking-wider shrink-0'>
+                        {index}
+                    </span>
+                )}
+                <span className='h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0'></span>
+                <div className='flex-1 h-px bg-gradient-to-r from-zinc-800 via-zinc-800/60 to-transparent'></div>
             </div>
-            
-            {/* Right line with gradient */}
-            <div className='flex-1 h-px bg-gradient-to-l from-transparent via-emerald-500/30 to-emerald-500/60'></div>
+
+            {/* Main Section Title */}
+            <h2 className='text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-zinc-50'>
+                {title}
+                <span className='text-amber-500'>.</span>
+            </h2>
+
+            {/* Optional Subtitle */}
+            {subtitle && (
+                <p className='text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed'>
+                    {subtitle}
+                </p>
+            )}
         </div>
     )
 }

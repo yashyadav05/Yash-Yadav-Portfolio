@@ -11,6 +11,7 @@ import GetInTouch from './components/GetInTouch'
 import { Interests } from './components/Interests'
 import { Footer } from './components/Footer'
 import Events from './components/Events'
+import Experience from './components/Experience'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -23,6 +24,7 @@ function App() {
     <About/>
     <Skills/>
     <Projects/>
+    <Experience/>
     {/* <Events/> */}
     <Interests/>
     <GetInTouch/>

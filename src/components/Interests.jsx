@@ -1,133 +1,143 @@
-import React from 'react'
-import Heading from './Heading'
+import React, { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import devfolioIcon from '../assets/icons/devfolio.png'
 import bookIcon from '../assets/icons/icons8-book-48.png'
 import speakingIcon from '../assets/icons/icons8-public-speaking-40.png'
 
+gsap.registerPlugin(ScrollTrigger)
+
 export const Interests = () => {
-  const interests = [
-    {
-      id: '01',
-      name: 'Coding',
-      icon: 'fa-solid fa-code',
-      iconType: 'font',
-      description: 'Building solutions through clean, efficient code',
-      color: 'text-emerald-500',
-      bgGradient: 'from-emerald-500/10 to-emerald-600/10'
-    },
-    {
-      id: '02',
-      name: 'Hackathons',
-      icon: devfolioIcon,
-      iconType: 'image',
-      description: 'Collaborative innovation in time-bound challenges',
-      color: 'text-blue-500',
-      bgGradient: 'from-blue-500/10 to-blue-600/10'
-    },
-    {
-      id: '03',
-      name: 'Books',
-      icon: bookIcon,
-      iconType: 'image',
-      description: 'Continuous learning through reading',
-      color: 'text-amber-500',
-      bgGradient: 'from-amber-500/10 to-amber-600/10'
-    },
-    {
-      id: '04',
-      name: 'Public Speaking',
-      icon: speakingIcon,
-      iconType: 'image',
-      description: 'Sharing knowledge and inspiring others',
-      color: 'text-purple-500',
-      bgGradient: 'from-purple-500/10 to-purple-600/10'
-    }
-  ]
+    const sectionRef = useRef(null)
 
-  return (
-    <div id='interests' className='text-start w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 m-auto min-h-[90vh]'>
-      <Heading title={"Interests"} />
-      
-      {/* Section Introduction */}
-      <div className='my-8 sm:my-12 lg:my-16 text-center lg:text-left'>
-        <h1 className='text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold text-emerald-400 leading-tight'>
-          <i className='not-italic'>Interests</i> That Define Me:
-        </h1>
-        <p className='text-lg sm:text-xl lg:text-2xl text-gray-300 font-medium mt-2 sm:mt-4'>
-          Passions that fuel my creativity
-        </p>
-      </div>
+    const interests = [
+        {
+            id: '01',
+            name: 'Coding',
+            tag: 'Systems & DSA',
+            icon: 'fa-solid fa-code',
+            iconType: 'font',
+            description: 'Building clean, maintainable software and sharpening problem-solving skills.',
+        },
+        {
+            id: '02',
+            name: 'Hackathons',
+            tag: 'Rapid Prototyping',
+            icon: devfolioIcon,
+            iconType: 'image',
+            description: 'Shipping working products under tight deadlines with collaborative teams.',
+        },
+        {
+            id: '03',
+            name: 'Books',
+            tag: 'Continuous Learning',
+            icon: bookIcon,
+            iconType: 'image',
+            description: 'Reading across software engineering, mindset, and long-term craft.',
+        },
+        {
+            id: '04',
+            name: 'Public Speaking',
+            tag: 'Community',
+            icon: speakingIcon,
+            iconType: 'image',
+            description: 'Sharing technical learnings, demos, and ideas clearly with an audience.',
+        },
+    ]
 
-      {/* Interests Grid */}
-      <div className='grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 my-8 sm:my-12'>
-        {interests.map((interest, index) => (
-          <div 
-            key={interest.id}
-            className={`group relative w-full aspect-[3/4] bg-gray-800/50 backdrop-blur-sm border border-emerald-500/20 flex flex-col items-start justify-between cursor-pointer px-3 sm:px-4 lg:px-6 py-4 sm:py-6 rounded-2xl text-start hover:border-emerald-500/40 transition-all duration-500 hover:shadow-lg hover:shadow-emerald-500/10 transform hover:scale-105 ${index % 2 === 1 ? 'lg:mt-8' : ''}`}
-          >
-            {/* Background gradient overlay */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${interest.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`}></div>
-            
-            {/* Content */}
-            <div className='relative z-10 w-full h-full flex flex-col justify-between'>
-              {/* Icon Container */}
-              <div className='w-full aspect-square rounded-xl flex items-center justify-center bg-white shadow-lg group-hover:shadow-xl transition-all duration-300 mb-3 sm:mb-4 overflow-hidden'>
-                {interest.iconType === 'font' ? (
-                  <i className={`${interest.icon} text-2xl sm:text-3xl lg:text-4xl ${interest.color} group-hover:scale-110 transition-transform duration-300`}></i>
-                ) : (
-                  <img 
-                    className='h-[50%] sm:h-[60%] w-auto object-contain group-hover:scale-110 transition-transform duration-300' 
-                    src={interest.icon} 
-                    alt={interest.name}
-                  />
-                )}
-              </div>
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                '.interest-card',
+                { y: 28, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.7,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: 'top 92%',
+                        once: true,
+                    },
+                }
+            )
+        }, sectionRef)
 
-              {/* Content Section */}
-              <div className='space-y-2 sm:space-y-3'>
-                {/* Number */}
-                <h2 className='text-sm sm:text-base lg:text-lg font-bold text-gray-400 group-hover:text-emerald-400 transition-colors duration-300'>
-                  {interest.id}
-                </h2>
-                
-                {/* Title */}
-                <h3 className='text-sm sm:text-base lg:text-lg xl:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors duration-300 leading-tight'>
-                  {interest.name}
-                </h3>
+        const handleLoad = () => ScrollTrigger.refresh()
+        window.addEventListener('load', handleLoad)
+        const timer = setTimeout(() => ScrollTrigger.refresh(), 300)
 
-                {/* Description - only visible on larger screens */}
-                <p className='hidden lg:block text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300 line-clamp-2'>
-                  {interest.description}
-                </p>
-                
-                {/* Accent Line */}
-                <div className='w-full h-px bg-emerald-500 group-hover:bg-emerald-400 transition-colors duration-300 mt-auto'></div>
-              </div>
+        return () => {
+            window.removeEventListener('load', handleLoad)
+            clearTimeout(timer)
+            ctx.revert()
+        }
+    }, [])
+
+    return (
+        <section
+            id='interests'
+            ref={sectionRef}
+            className='w-full bg-[#0a0a0a] text-zinc-100 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-zinc-900'
+        >
+            <div className='w-full max-w-[1180px] mx-auto'>
+                {/* Section Header */}
+                <div className='mb-12 sm:mb-16 space-y-3'>
+                    <div className='inline-flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider'>
+                        <span className='text-amber-500'>//</span>
+                        <span>Beyond The IDE</span>
+                    </div>
+                    <h2 className='text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-zinc-50'>
+                        Interests<span className='text-amber-500'>.</span>
+                    </h2>
+                    <p className='text-sm sm:text-base text-zinc-400 max-w-xl'>
+                        Things that keep me sharp outside of day-to-day product engineering.
+                    </p>
+                </div>
+
+                {/* 4-Column Carbon Grid */}
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5'>
+                    {interests.map((interest) => (
+                        <div
+                            key={interest.id}
+                            className='interest-card group relative rounded-2xl bg-zinc-900/40 border border-zinc-800 p-6 flex flex-col justify-between gap-8 hover:border-amber-500/40 hover:bg-zinc-900/70 transition-all duration-300'
+                        >
+                            {/* Top Row: Icon + Index */}
+                            <div className='flex items-start justify-between'>
+                                <div className='w-12 h-12 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center group-hover:border-amber-500/40 transition-colors'>
+                                    {interest.iconType === 'font' ? (
+                                        <i className={`${interest.icon} text-lg text-amber-500`}></i>
+                                    ) : (
+                                        <img
+                                            src={interest.icon}
+                                            alt={interest.name}
+                                            className='w-6 h-6 object-contain brightness-90 group-hover:brightness-110 transition-all'
+                                        />
+                                    )}
+                                </div>
+                                <span className='text-xs font-mono text-zinc-600 group-hover:text-amber-500 transition-colors'>
+                                    {interest.id}
+                                </span>
+                            </div>
+
+                            {/* Bottom Content */}
+                            <div className='space-y-2'>
+                                <p className='text-[11px] font-mono uppercase tracking-wider text-zinc-500'>
+                                    {interest.tag}
+                                </p>
+                                <h3 className='text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors'>
+                                    {interest.name}
+                                </h3>
+                                <p className='text-sm text-zinc-400 leading-relaxed'>
+                                    {interest.description}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
-
-            {/* Decorative corner element */}
-            <div className='absolute top-2 right-2 w-1 h-1 bg-emerald-400/50 rounded-full group-hover:bg-emerald-400 group-hover:scale-150 transition-all duration-300'></div>
-          </div>
-        ))}
-      </div>
-
-      {/* Optional: Interest Stats */}
-      <div className='flex flex-wrap justify-center gap-6 sm:gap-12 mt-12 sm:mt-16 lg:mt-20'>
-        <div className='text-center'>
-          <div className='text-2xl sm:text-3xl font-bold text-emerald-400'>4+</div>
-          <div className='text-sm sm:text-base text-gray-300 font-medium'>Core Interests</div>
-        </div>
-        <div className='w-px h-12 bg-emerald-500/30 hidden sm:block'></div>
-        <div className='text-center'>
-          <div className='text-2xl sm:text-3xl font-bold text-emerald-400'>∞</div>
-          <div className='text-sm sm:text-base text-gray-300 font-medium'>Learning Opportunities</div>
-        </div>
-        <div className='w-px h-12 bg-emerald-500/30 hidden sm:block'></div>
-        <div className='text-center'>
-          <div className='text-2xl sm:text-3xl font-bold text-emerald-400'>24/7</div>
-          <div className='text-sm sm:text-base text-gray-300 font-medium'>Passion Drive</div>
-        </div>
-      </div>
-    </div>
-  )
+        </section>
+    )
 }

@@ -1,131 +1,193 @@
-import React from 'react'
-import Heading from './Heading'
-import linkedInIcon from '../assets/icons/icons8-linkedin.svg'
+import React, { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Footer } from './Footer'
 import { links } from '../assets/links'
 
+gsap.registerPlugin(ScrollTrigger)
+
 const GetInTouch = () => {
+    const sectionRef = useRef(null)
+    const [copied, setCopied] = useState(false)
+
+    const email = 'iamyashyadav07@gmail.com'
+
     const socialLinks = [
         {
             name: 'Email',
+            handle: email,
             icon: 'fa-solid fa-envelope',
-            color: '#10b981', // emerald-500
-            hoverColor: '#059669', // emerald-600
-            action: () => window.open('mailto:iamyashyadav07@gmail.com'),
-            gradient: 'from-emerald-500 to-emerald-600'
+            href: `mailto:${email}`,
+            external: false,
         },
         {
             name: 'LinkedIn',
+            handle: 'Connect professionally',
             icon: 'fa-brands fa-linkedin-in',
-            color: '#0A66C2',
-            hoverColor: '#004182',
-            action: () => window.open(links.linkedin, '_blank'),
-            gradient: 'from-blue-500 to-blue-600'
+            href: links.linkedin,
+            external: true,
         },
         {
             name: 'GitHub',
+            handle: 'Explore repositories',
             icon: 'fa-brands fa-github',
-            color: '#181717',
-            hoverColor: '#000000',
-            action: () => window.open(links.github, '_blank'),
-            gradient: 'from-gray-700 to-gray-900'
+            href: links.github,
+            external: true,
         },
         {
-            name: 'X',
+            name: 'X / Twitter',
+            handle: 'Follow updates',
             icon: 'fa-brands fa-x-twitter',
-            color: '#000000',
-            hoverColor: '#1a1a1a',
-            action: () => window.open(links.x, '_blank'),
-            gradient: 'from-gray-800 to-black'
-        }
+            href: links.x,
+            external: true,
+        },
     ]
 
-    return (
-        <div id='getintouch' className='w-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden'>
-            {/* Background decorative elements */}
-            <div className='absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent'></div>
-            <div className='absolute top-1/4 right-1/4 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl'></div>
-            <div className='absolute bottom-1/4 left-1/4 w-48 h-48 bg-emerald-400/10 rounded-full blur-2xl'></div>
-            
-            <div className='relative text-start w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 m-auto min-h-[100vh]'>
-                <Heading title={'Get in Touch'} />
+    const handleCopyEmail = () => {
+        navigator.clipboard?.writeText(email)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+    }
 
-                {/* Social Links Section */}
-                <div className='w-full grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 my-12 sm:my-16 lg:my-20'>
-                    {socialLinks.map((social, index) => (
-                        <div 
-                            key={index}
-                            onClick={social.action} 
-                            className='group flex flex-col items-center justify-center gap-3 sm:gap-4 cursor-pointer transform hover:scale-110 transition-all duration-300'
-                        >
-                            {/* Icon container with gradient background */}
-                            <div className={`relative h-16 sm:h-20 lg:h-24 aspect-square rounded-2xl flex items-center justify-center bg-gradient-to-br ${social.gradient} shadow-lg group-hover:shadow-xl group-hover:shadow-emerald-500/25 transition-all duration-300 overflow-hidden`}>
-                                {/* Shine effect */}
-                                <div className='absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                                <i 
-                                    className={`${social.icon} text-2xl sm:text-3xl lg:text-4xl text-white relative z-10 group-hover:scale-110 transition-transform duration-300`}
-                                ></i>
-                            </div>
-                            
-                            {/* Label */}
-                            <h3 className='text-base sm:text-lg lg:text-xl font-semibold text-white group-hover:text-emerald-400 transition-colors duration-300'>
-                                {social.name}
-                            </h3>
-                        </div>
-                    ))}
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from('.contact-reveal', {
+                y: 28,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: 'top 80%',
+                    once: true,
+                },
+            })
+        }, sectionRef)
+
+        return () => ctx.revert()
+    }, [])
+
+    return (
+        <section
+            id='getintouch'
+            ref={sectionRef}
+            className='w-full bg-[#0a0a0a] text-zinc-100 border-t border-zinc-900'
+        >
+            <div className='w-full max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28'>
+                {/* Section Header */}
+                <div className='contact-reveal mb-12 sm:mb-16 space-y-3'>
+                    <div className='inline-flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider'>
+                        <span className='text-amber-500'>04.</span>
+                        <span>Contact</span>
+                    </div>
+                    <h2 className='text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-zinc-50'>
+                        Get in Touch<span className='text-amber-500'>.</span>
+                    </h2>
                 </div>
 
-                {/* Content Section */}
-                <div className='space-y-6 sm:space-y-8 lg:space-y-10 max-w-4xl'>
-                    {/* Main CTA */}
-                    <div className='space-y-3 sm:space-y-4'>
-                        <h2 className='text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400 leading-tight'>
-                            Feel free to connect with me on socials
-                        </h2>
-                        <h1 className='text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-emerald-400 leading-tight'>
-                            Let's Build Something Amazing Together!
-                        </h1>
-                    </div>
-
-                    {/* Description */}
-                    <div className='space-y-4 sm:space-y-6'>
-                        <h3 className='text-lg sm:text-xl lg:text-2xl font-bold text-white leading-relaxed'>
-                            Excited about a project idea?
+                {/* Main 2-Column Layout */}
+                <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start'>
+                    
+                    {/* Left: Direct CTA & Email Box */}
+                    <div className='lg:col-span-7 space-y-6'>
+                        <h3 className='contact-reveal text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100 leading-snug'>
+                            Open to full-stack roles, freelance builds, and engineering collaborations.
                         </h3>
-                        
-                        <p className='text-lg sm:text-xl lg:text-2xl font-medium text-gray-300 leading-relaxed'>
-                            I'm all in for collaborative efforts. Collaboration fuels creativity, and together, we'll build a standout showcase.
+
+                        <p className='contact-reveal text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl'>
+                            Have a role that fits my stack or an idea worth building? Drop an email directly or reach out on LinkedIn—I usually respond within a day.
                         </p>
-                        
-                        <div className='p-4 sm:p-6 bg-emerald-600/10 border border-emerald-500/30 rounded-2xl backdrop-blur-sm'>
-                            <p className='text-lg sm:text-xl lg:text-2xl font-medium text-gray-300 leading-relaxed'>
-                                Share your insights and reach out via email at{' '}
-                                <a 
-                                    href="mailto:iamyashyadav07@gmail.com"
-                                    className='text-emerald-400 font-bold hover:text-emerald-300 transition-colors duration-300 break-all underline decoration-emerald-400/50 hover:decoration-emerald-300'
+
+                        {/* Terminal-style Direct Email Bar */}
+                        <div className='contact-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 max-w-xl'>
+                            <div className='flex items-center gap-3 min-w-0'>
+                                <span className='h-2 w-2 rounded-full bg-amber-500 shrink-0'></span>
+                                <a
+                                    href={`mailto:${email}`}
+                                    className='font-mono text-sm text-zinc-200 hover:text-amber-400 transition-colors truncate'
                                 >
-                                    iamyashyadav07@gmail.com
+                                    {email}
                                 </a>
-                            </p>
+                            </div>
+
+                            <button
+                                onClick={handleCopyEmail}
+                                className='px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300 hover:border-zinc-600 hover:text-zinc-100 transition-colors shrink-0 cursor-pointer flex items-center justify-center gap-2'
+                            >
+                                <i
+                                    className={`fa-regular ${
+                                        copied ? 'fa-circle-check text-amber-500' : 'fa-copy'
+                                    }`}
+                                ></i>
+                                {copied ? 'Copied' : 'Copy'}
+                            </button>
+                        </div>
+
+                        {/* Primary Action */}
+                        <div className='contact-reveal pt-2 flex flex-wrap items-center gap-3.5'>
+                            <a
+                                href={`mailto:${email}`}
+                                className='group px-6 py-3 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-sm flex items-center gap-2.5 hover:bg-amber-400 transition-colors duration-200'
+                            >
+                                <i className='fa-solid fa-envelope text-xs'></i>
+                                Start a Conversation
+                                <i className='fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1'></i>
+                            </a>
+
+                            <a
+                                href={links.resume}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                className='px-6 py-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-sm flex items-center gap-2 hover:border-zinc-600 hover:bg-zinc-800/80 transition-colors duration-200'
+                            >
+                                <i className='fa-regular fa-file-lines text-amber-500'></i>
+                                resume.pdf
+                            </a>
                         </div>
                     </div>
 
-                    {/* Call to action button */}
-                    <div className='pt-6 sm:pt-8'>
-                        <button 
-                            onClick={() => window.open('mailto:iamyashyadav07@gmail.com')}
-                            className='group bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-emerald-600/25 flex items-center gap-3'
-                        >
-                            <i className="fa-solid fa-envelope group-hover:rotate-12 transition-transform duration-300"></i>
-                            <span className='text-lg'>Start a Conversation</span>
-                            <i className="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </button>
+                    {/* Right: Minimal Social Channels List */}
+                    <div className='contact-reveal lg:col-span-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 overflow-hidden'>
+                        <div className='px-5 py-3 border-b border-zinc-800 bg-zinc-900/70 flex items-center justify-between'>
+                            <span className='text-xs font-mono text-zinc-400'>channels.json</span>
+                            <span className='text-[11px] font-mono text-zinc-500'>04 links</span>
+                        </div>
+
+                        <div className='divide-y divide-zinc-800/70'>
+                            {socialLinks.map((social) => (
+                                <a
+                                    key={social.name}
+                                    href={social.href}
+                                    target={social.external ? '_blank' : undefined}
+                                    rel={social.external ? 'noopener noreferrer' : undefined}
+                                    className='group flex items-center justify-between px-5 py-4 hover:bg-zinc-900/80 transition-colors duration-200'
+                                >
+                                    <div className='flex items-center gap-4 min-w-0'>
+                                        <div className='w-10 h-10 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-zinc-300 group-hover:border-amber-500/50 group-hover:text-amber-400 transition-colors shrink-0'>
+                                            <i className={`${social.icon} text-base`}></i>
+                                        </div>
+                                        <div className='min-w-0'>
+                                            <p className='text-sm font-medium text-zinc-100 group-hover:text-white'>
+                                                {social.name}
+                                            </p>
+                                            <p className='text-xs font-mono text-zinc-500 truncate'>
+                                                {social.handle}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <i className='fa-solid fa-arrow-up-right-from-square text-xs text-zinc-600 group-hover:text-amber-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0'></i>
+                                </a>
+                            ))}
+                        </div>
                     </div>
+
                 </div>
             </div>
-            
+
             <Footer />
-        </div>
+        </section>
     )
 }
 
