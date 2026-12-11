@@ -12,6 +12,7 @@ const Navbar = () => {
         { label: 'Skills', to: 'skills', icon: 'fa-solid fa-code' },
         { label: 'Work', to: 'projects', icon: 'fa-solid fa-terminal' },
         { label: 'About', to: 'about', icon: 'fa-regular fa-user' },
+        { label: 'Experience', to: 'experience', icon: 'fa-solid fa-briefcase' },
     ]
 
     // Subtle GSAP entrance on mount
