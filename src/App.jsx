@@ -21,9 +21,9 @@ function App() {
     <Navbar/>
    <div className='w-full flex flex-col gap-20'>
    <Hero/>
-    <About/>
     <Skills/>
     <Projects/>
+    <About/>
     <Experience/>
     {/* <Events/> */}
     <Interests/>
